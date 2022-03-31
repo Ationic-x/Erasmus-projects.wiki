@@ -1,7 +1,7 @@
 # Index
-* [Objective](Week-1-Bookshelf%23Objective)
-* [How works](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf%23HowWorks)
-  * [Obtain books & filter](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf%23HowWorks%23GET)
+* [Objective](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#objective)
+* [How works](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#how-works)
+  * [Obtain books & filter](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-books--filter)
   * [Add books]()
   * [Update books]()
   * [Delete book & all books]()
@@ -16,9 +16,9 @@ The objective of this project is make a REST-API where can modify a database of 
 3. Run node app.js
 4. Start postman and use methods
 5. Methods
-   * [Get all books **GET http://localhost:5000/v1/books**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf%23HowWorks%23GET#obtain-all-books)
-   * [Filter books by any parameter **GET http://localhost:5000/v1/books[?parameter1=value&parameterN=value**]](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf%23HowWorks%23GET#obtain-books-filtered-by-any-parameter)
-   * [Filter books by ID **GET http://localhost:5000/v1/books/[id]**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf%23HowWorks%23GET#obtain-books-by-id)
+   * [Get all books **GET http://localhost:5000/v1/books**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-all-books)
+   * [Filter books by any parameter **GET http://localhost:5000/v1/books[?parameter1=value&parameterN=value**]](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-books-filtered-by-any-parameter)
+   * [Filter books by ID **GET http://localhost:5000/v1/books/[id]**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-books-by-id)
    * [Add a book **POST http://localhost:5000/v1/books**]()
    * [Update a book **PUT http://localhost:5000/v1/books/[id]**]()
    * [Delete a book **DELETE http://localhost:5000/v1/books/[id]**]()

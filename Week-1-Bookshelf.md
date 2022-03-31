@@ -8,6 +8,8 @@
   * [Database]()
 * [Dependencies & requirements]()
 * [Webgraphy]()
+# Objective
+The objective of this project is make a REST-API where can modify a database of books: add, delete, modify, filter...
 # How Works
 1. Start Node.js and Mongo.db
 2. Open a terminal and go to folder directory CD /path/of/the/folder
@@ -22,8 +24,6 @@
    * [Delete a book **DELETE http://localhost:5000/v1/books/[id]**]()
    * [Delete all books **DELETE http://localhost:5000/v1/books**]()
 6. Extra: if you want testing without make a data base you have a example data base **ExampleData.js** with 5 books and her values, only need to import it to [mongoDB]().
-## Objective
-The objective of this project is make a REST-API where can modify a database of books: add, delete, modify, filter...
 ## Obtain books & filter
 ### Obtain all books
 **GET http://localhost:5000/v1/books**

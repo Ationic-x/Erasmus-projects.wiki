@@ -2,12 +2,12 @@
 * [Objective](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#objective)
 * [How works](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#how-works)
   * [Obtain books & filter](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-books--filter)
-  * [Add books]()
-  * [Update books]()
-  * [Delete book & all books]()
-  * [Database]()
-* [Dependencies & requirements]()
-* [Webgraphy]()
+  * [Add book](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)
+  * [Update book](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)
+  * [Delete book & all books](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)
+  * [Database](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#database)
+* [Dependencies & requirements](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#dependencies--requirements)
+* [Webgraphy](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#dependencies--requirements)
 # Objective
 The objective of this project is make a REST-API where can modify a database of books: add, delete, modify, filter...
 # How Works
@@ -19,10 +19,10 @@ The objective of this project is make a REST-API where can modify a database of 
    * [Get all books **GET http://localhost:5000/v1/books**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-all-books)
    * [Filter books by any parameter **GET http://localhost:5000/v1/books[?parameter1=value&parameterN=value**]](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-books-filtered-by-any-parameter)
    * [Filter books by ID **GET http://localhost:5000/v1/books/[id]**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-books-by-id)
-   * [Add a book **POST http://localhost:5000/v1/books**]()
-   * [Update a book **PUT http://localhost:5000/v1/books/[id]**]()
-   * [Delete a book **DELETE http://localhost:5000/v1/books/[id]**]()
-   * [Delete all books **DELETE http://localhost:5000/v1/books**]()
+   * [Add a book **POST http://localhost:5000/v1/books**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)
+   * [Update a book **PUT http://localhost:5000/v1/books/[id]**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)
+   * [Delete a book **DELETE http://localhost:5000/v1/books/[id]**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#delete-a-book)
+   * [Delete all books **DELETE http://localhost:5000/v1/books**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#delete-all)
 6. Extra: if you want testing without make a data base you have a example data base **ExampleData.js** with 5 books and her values, only need to import it to [mongoDB]().
 ## Obtain books & filter
 ### Obtain all books

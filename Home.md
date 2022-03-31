@@ -13,4 +13,4 @@ Languages and utilites that I'm using actually
 ###### All the data are going to be updated until 21 of june
 
 ## Index of contents
-* Week 1 Bookshelf
+* [Week 1 Bookshelf](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf)

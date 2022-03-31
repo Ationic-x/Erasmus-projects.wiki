@@ -1,0 +1,16 @@
+# _**Welcome to the Erasmus projects wiki!**_
+## Introduction
+
+This projects are made specifically to learn and have a point to interact with my mentor, providing to him all the data, also this projects are public so anyone is free to use all my code or reply me with feedback or questions.
+
+Language and utilites that I'm using actually
+
+* Node.js
+* Express.js
+* MongoDB
+* Mongoose
+
+###### All the data are going to be updated until 21 of june
+
+## Index of contents
+* Week 1 Bookshelf

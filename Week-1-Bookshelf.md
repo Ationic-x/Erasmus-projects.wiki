@@ -144,7 +144,7 @@ The objective of this project is make a REST-API where can modify a database of 
 > _6. Checks if the value of the constant not exist  
 > _7. 6.True: returns status 400 with a fail message, end the function  
 > _9. 6.False returns the book with assigned id  
-### Add a book
+## Add a book
 **PUT http://localhost:5000/v1/books/[id]**
 #### Check & create
 ```
@@ -188,7 +188,8 @@ The objective of this project is make a REST-API where can modify a database of 
 > _23. Store all the parameters of the books plus the new book
 > _24. Constant with the new book defined by her index  
 > _25. returns status 201 with the book, end the function  
-### Update
+## Update books
+### Update book
 **PUT http://localhost:5000/v1/books/[id]**
 #### Code
 ##### Check & modify
@@ -253,6 +254,7 @@ The objective of this project is make a REST-API where can modify a database of 
 > _37. Constant with the updated book defined by her index  
 > _38. Returns status 201 with the outdated book and updated book, end the function  
 > _39. 26.False: returns status 400 with a fail message, end the function
+## Delete book & all books
 ### Delete a book
 **DELETE http://localhost:5000/v1/books/[id]**
 #### Code
@@ -293,7 +295,8 @@ The objective of this project is make a REST-API where can modify a database of 
 ```
 > _2. Starts function remove all database  
 > _3. Returns status 201 with sucess message, end the function  
-### Database
+## Database
+### Path of database
 **mongodb://localhost/booksdb**
 #### Code
 ##### Generate & export
@@ -315,7 +318,7 @@ The objective of this project is make a REST-API where can modify a database of 
 > _2. Define parameters of the schema and types  
 > _10. Make a model for the schema and store in a constant  
 > _12. Export the previous constant  
-##Dependencies & requirements
+# Dependencies & requirements
 - Dependencies
   - Node.js v.16.14.2
     - Express v.4.17.3
@@ -324,6 +327,20 @@ The objective of this project is make a REST-API where can modify a database of 
   - Mongodb (at localhost)
   - Postman or similar (e.g Insomnia)
   - Node.js
-##Webgraphy
+# Webgraphy
 - Provided
+  - https://www.youtube.com/watch?v=Oe421EPjeBE (Useful video to learn basic concepts, especially the github)
+    - https://github.com/john-smilga/node-express-course (Great to test and see calmly the code)
+  - https://www.youtube.com/watch?v=o3ka5fYysBM (Not so useful than others (for me) but at least learns things)
 - Searched
+  - https://stackoverflow.com/questions (A big repository of problems resolves for others that sometimes are similar to me)
+  - https://www.youtube.com/watch?v=DZBGEVgL2eE (Basics of mongoose, principally I consulted the first part of the video)
+  - https://www.youtube.com/watch?v=YMJEAFVl63E (Fast video but in spanish about learn what is and how works Postman)
+  - https://nodejs.org/es/docs/ (Node.js docs, principally to known if exist x function)
+  - https://www.tutorialsteacher.com/nodejs/ (Tutorial of how to use Node.js have examples so I can compare my syntax)
+  - https://medium.com/geekculture/how-to-send-forms-data-with-fetch-using-get-post-put-delete-and-catching-with-express-js-bfdb85b99709 (Tutorial of express.js with examples)
+  - https://www.tabnine.com/code (Great to search examples of code)
+  - https://www.codegrepper.com/code-examples/javascript/frameworks/nodejs (Similar to the previous)
+  - https://medium.com/swlh/how-to-install-and-use-mongoose-with-node-js-for-mongodb-4cbe973ee3f4 (Basic tutorial to learn use mongoose)
+  - https://www.educative.io/ (Tutorials of a great amount of questions in programming)
+  - https://www.w3schools.com/ (Ever is good remember the fundamentals of javascript)

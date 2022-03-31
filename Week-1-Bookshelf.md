@@ -1,9 +1,10 @@
 # Index
-* Objective
-* How works
-  * Obtain books & filter
-  * Add books
-  * Update books
-  * Delete book & all books
-* Dependencies & requirements
-* Webgraphy
+* [Objective](Week-1-Bookshelf%23Objective)
+* [How works](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf%23HowWorks)
+  * [Obtain books & filter](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf%23HowWorks%23GET)
+  * [Add books]()
+  * [Update books]()
+  * [Delete book & all books]()
+  * [Database]()
+* [Dependencies & requirements]()
+* [Webgraphy]()

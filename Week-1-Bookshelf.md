@@ -5,15 +5,17 @@
   * [Add book](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)
   * [Update book](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)
   * [Delete book & all books](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)
+  * [Send data]
   * [Database](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#database)
 * [Dependencies & requirements](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#dependencies--requirements)
 * [Webgraphy](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#dependencies--requirements)
 # Objective
 The objective of this project is make a REST-API where can modify a database of books: add, delete, modify, filter...
+For this task I am going to use Node.js like environment, with the node package manager I going to install first of all express to manage our API, specially for the router and port to listen the request and send responses, after that I put all the data in database and for the management in node.js I going to use mongoose, with that I can easily call, filter, create, update my database where is the books.
 # How Works
 1. Starts Node.js and Mongo.db
 2. Open a terminal and go to folder directory CD /path/of/the/folder
-3. Runs node app.js
+3. Runs node index.js
 4. Starts postman and use methods
 5. Methods
    * [Get all books **GET http://localhost:5000/v1/books**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-all-books)
@@ -25,299 +27,159 @@ The objective of this project is make a REST-API where can modify a database of 
    * [Delete all books **DELETE http://localhost:5000/v1/books**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#delete-all)
 6. Extra: if you want testing without make a data base you have a example data base **ExampleData.js** with 5 books and her values, only need to import it to [mongoDB]().
 ## Obtain books & filter
-### Obtain all books
 **GET http://localhost:5000/v1/books**
+**GET http://localhost:5000/v1/books?title=[something]**
+### Obtain books & obtain books by title
 #### Code
-##### Check & put
 ```
-1. app.get('/v1/books',async (req, res) => {
-2.     const filters = req.query
-3.     const books = await book.find()
-4.     if (Object.keys(filters)[0] === undefined) {
-5.     return res.send(books)
-6.     }
+export async function getb (req, res) {
+    if (Object.entries(req.query).length){
+        if (req.query.title === undefined){
+            return res.send()
+        }
+        return res.send(await book.find({ title: { $in: [ new RegExp(req.query.title, 'i') ] }}))   
+    }
+    return res.send(await book.find())
+}
 ```
-> _2. Put filters of the query into a constant  
-> _3. Store the information of MongoDB into a constant  
-> _4. Checks if the query is empty  
-> _5. 4.True: return all the information of MongoDB (put before in a constant)
-
-### Obtain books filtered by any parameter
-**GET http://localhost:5000/v1/books[?parameter1=value&parameterN=value]**
-#### Code
-##### Record index data
-```
-1. else {
-2.        var index = [
-3.            ['id'],
-4.            ['title'],
-5.            ['author'],
-6.            ['cover'],
-7.            ['price'],
-8.            ['desc'],
-9.        ]
-10.       var web = []
-11.       //Filter by query
-12.       if (filters.id) {
-13.           for (var i = 0; books[i] !== undefined; i++) {
-14.               const idRe = new RegExp(Number(filters.id), 'i')
-15.               var search = idRe.exec(books[i]._id)
-16.               if (search != null) {
-17.                   index[0].push(i)
-18.               }
-19.        } else {
-20.            for (var i = 0; books[i] !== undefined; i++) {
-21.                    index[0].push(i)
-22.                }
-23.        }
-```
-> _1. Continuation of the previous code  
-> _2. Array of the book parameters  
-> _10. Initialization of array used after  
-> _12. Checks if you have filtered by id  
-> _13. 12.True: repeat the same times that books have our database  
-> _14. Convert filtered id into a number and regexp with insesitive case of match  
-> _15. Checks if that value are in the database  
-> _16. Logical function  
-> _17. 16.True: put the index value of the book inside the array of parameters in id parameter  
-> _20. 12.False: fill the array of parameters in id parameter  
-* Repeat this process for every parameter with little changes.  
-#### Code
-##### Check that the properties are real and multiple filtering
-```
-1.  var j = 0
-2.          for (var i = 0; Object.keys(filters)[i] !== undefined; i++) {
-3.              if (Object.keys(filters)[i] === ('id') ||
-4.              Object.keys(filters)[i] === ('title') ||
-5.              Object.keys(filters)[i] === ('author') ||
-6.              Object.keys(filters)[i] === ('cover') ||
-7.              Object.keys(filters)[i] === ('price') ||
-8.              Object.keys(filters)[i] === ('desc')) {
-9.                  for (var j ; books[j] !== undefined; j++) {
-10.                     if (index.filter(book => book.includes(j)).length === 6) {
-11.                        web.push(books[j])
-12.                    }
-13.                }
-14.            } else {
-15.                return res.status(400).json({ success: false, msg: `Use the corrects parameters` })
-16.            }
-17.        }
-```
-> _1. Define a variable  
-> _2. Repeat the same times that parameters searched  
-> _3. Search if that parameter exist, only can be: id, title, author, cover, price or desc  
-> _9. 3.True: repeat the same times that books have the database  
-> _10. Checks if the array of parameters have a lenght 6 for the book with index n  
-> _11. 10.True: uses the array initializate previously and put the book with index n  
-> _15. 3.False: returns status 400 with a fail message, end the function  
-#### Code
-##### Responses
-```
-1.     if (web[0] === undefined) {
-2.         return res.status(400).json({ success: false, msg: `Use the corrects parameters` })
-3.     }
-4.     return res.send(web)
-```
-> _1. Checks if array web dont have books filtered  
-> _2. 1.True: returns status 400 with a fail message, end the function  
-> _3. 4.False: returns all the books filtered  
-### Obtain books by id
+Check if we're doing a request and is a title of book, if true send the book/s (RegeExp insensitive case of search) if we're requesting nothing send all the books.
+### Obtain book by ID
 **GET http://localhost:5000/v1/books/[id]**
 #### Code
-##### Record index data
 ```
-1. app.get('/v1/books/:id',async (req, res) => {
-2.     const { id } = req.params
-3.     const books = await book.find()
-4.     const singleProduct = books.find((product) => product._id === Number(id))
-5.     //Responses
-6.     if (!singleProduct) {
-7.         return res.status(400).json({ success: false, msg: `The book with id ${id} does not exist` })
-8.     }
-9.     return res.send(singleProduct)
-10. })
+export async function filterb (req, res) {
+    return res.send(await book.findById(Object.values(req.params)))
+}
 ```
-> _1. Define parameter searched like id  
-> _2. Assign a constant to parameter  
-> _3. Store the information of MongoDB into a constant  
-> _4. Checks if there is a book with the same id searched and assign to a constant  
-> _6. Checks if the value of the constant not exist  
-> _7. 6.True: returns status 400 with a fail message, end the function  
-> _9. 6.False returns the book with assigned id  
+Return the book with the ID requested (if there isn't blank page).
 ## Add a book
-**PUT http://localhost:5000/v1/books/[id]**
-#### Check & create
+### Add book
+**POST http://localhost:5000/v1/books**
+#### Code
 ```
-1. app.post('/v1/books',async (req, res) => {
-2.     //Request and check
-3.     const info = req.body
-4.     const books = await book.find()
-5.     if (!info.id || !info.title || !info.author || !info.cover || !info.price || !info.desc) {
-6.         return res.status(400).json({ success: false, msg: 'Please provide all the information' })
-7.     }
-8.     const singleProduct = books.find((product) => product._id === Number(info.id))
-9.     if (!(info.price > 0)) {
-10.        return res.status(400).json({ success: false, msg: 'Please use a correct value for the price' })
-11.    } else if (singleProduct || !(info.id > 0)) {
-12.        return res.status(400).json({ success: false, msg: 'Please use a valid id' })
-13.    }
-14.    //Add
-15.    await book.create({
-16.        _id: Number(info.id),
-17.        title: info.title,
-18.        author: info.author,
-19.        cover: info.cover,
-20.        price: Number(info.price),
-21.        desc: info.desc,
-22.    })
-23.    const update = await book.find()
-24.    const New_book = update[books.length]
-25.    return res.status(201).json({ success: true, msg: 'Added book', New_book})
-26. })
+export async function addb (req, res) {
+    const Nbook = req.body
+    await book.create({
+        _id: Nbook.id,
+        title: Nbook.title,
+        author: Nbook.author,
+        cover: Nbook.cover,
+        price: Nbook.price,
+        desc: Nbook.desc,
+    }, function(err){
+        if(err){
+            return res.send()
+    }
+    else{
+        return res.send('sucess')
+        }
+    })
+}
 ```
-> _3. Store all the parameters of the new book  
-> _4. Store the information of MongoDB into a constant  
-> _5. Checks if one parameter was not introduce  
-> _6. 5.True: returns status 400 with a fail message, end the function  
-> _8. 5.False: checks if there is a book with the same id searched and assign to a constant  
-> _9. Checks if price is not higher than 0  
-> _10. 9.True: returns status 400 with a fail message, end the function  
-> _11. 9.False: Checks if the value of the constant exist and id is not higher than 0  
-> _12. 11.True: returns status 400 with a fail message, end the function  
-> _15. 11.False: Starts function create with the parameters given previously
-> _23. Store all the parameters of the books plus the new book
-> _24. Constant with the new book defined by her index  
-> _25. returns status 201 with the book, end the function  
+Get request parameters and create the book with that parameters, if there is a error (certain parameters are not put, numbers changed to strings...), send blank page if not sucess.
 ## Update books
-### Update book
+### Update book by ID
 **PUT http://localhost:5000/v1/books/[id]**
 #### Code
-##### Check & modify
 ```
-1.  app.put('/v1/books/:id', async (req, res) => {
-2.      //Call all data
-3.      const books = await book.find()
-4.      const { id } = req.params
-5.      const info = req.body
-6.      const index = books.findIndex(book => book._id === Number(id))
-7.      const Outdaded_Book = books[index]
-8.      var title = info.title
-9.      var author = info.author
-10.     var cover = info.cover
-11.     var price = Number(info.price)
-12.     var desc = info.desc
-13.     //Check
-14.     if (index < 0) {
-15.         return res.status(400).json({ success: false, msg: `No book with id ${id}` })
-16.     }
-17.     if (!(info.price > 0)) {
-18.         return res.status(400).json({ success: false, msg: 'Please use a correct value for the price' })
-19.     }
-20.     //Update
-21.     if (!info.title) { title = books[index].title }
-22.     if (!info.author) { author = books[index].author }
-23.     if (!info.cover) { cover = books[index].cover }
-24.     if (!info.price) { price = Number(books[index].price) }
-25.     if (!info.desc) { desc = books[index].desc }
-26.     if (info.id === id || !info.id) {
-27.         await book.updateOne({ _id: id},
-28.             {
-29.             _id: Number(id),
-30.             title: title,
-31.             author: author,
-32.             cover: cover,
-33.             price: price,
-34.             desc: desc,
-35.         })
-36.         const update = await book.find()
-37.         const Updated_Book = update[index]
-38.         return res.status(201).json({ success: true, msg: 'Change done', Outdaded_Book, Updated_Book })
-39.     } return res.status(400).json({ success: false, msg: `Don't matches id ${id} and id ${info.id}` })
-40. })
+export async function updateb (req, res) {
+    const Ubook = req.body
+    book.findByIdAndUpdate(Object.values(req.params),
+        {
+        _id: Ubook.id,
+        title: Ubook.title,
+        author: Ubook.author,
+        cover: Ubook.cover,
+        price: Ubook.price,
+        desc: Ubook.desc,
+    }, function(err){
+        if(err){
+            return res.send()
+        }
+        else{
+            return res.send('sucess')
+        }
+    })
+}
 ```
-> _1. Define parameter searched like id  
-> _3. Store the information of MongoDB into a constant    
-> _4. Assign a constant to parameter  
-> _5. Store all the parameters of the updated books  
-> _6. Define into a constant the index of the book searched by id  
-> _7. Store into a constant the outdated book  
-> _8. Split parameters of the update book into variables  
-> _14. Checks if index is lower than 0  
-> _15. 14.True: returns status 400 with a fail message, end the function  
-> _17. 14.False: checks if the update value of price is not higher than 0  
-> _18. 17.True: returns status 400 with a fail message, end the function  
-> _21. 17.False: checks and change update value in the variables for the default value if the parameter are empty, repeat for every parameter  
-> _26. Checks if the searched id is the same to the update id and if id does not exist  
-> _27. 26.True: Starts function uptade one book by id  
-> _29. Parameters to change  
-> _36. Store all the parameters of the books plus the new book  
-> _37. Constant with the updated book defined by her index  
-> _38. Returns status 201 with the outdated book and updated book, end the function  
-> _39. 26.False: returns status 400 with a fail message, end the function
+Get requested parameters, find the book with the ID requested and if exist update the book with the parameters, check if there is some error if is true send blank page if not sucess.
 ## Delete book & all books
-### Delete a book
+### Delete a book by ID
 **DELETE http://localhost:5000/v1/books/[id]**
 #### Code
-##### Check & delete
 ```
-1.  app.delete('/v1/books/:id', async (req, res) => {
-2.      const { id } = req.params
-3.      const books = await book.find()
-4.      //Cheack and searh book index
-5.      const index = books.findIndex(book => book._id === Number(id))
-6.      if (index < 0) {
-7.          return res.status(400).json({ success: false, msg: `No book with id ${id}` })
-8.      }
-9.      const Deleted_Book = books[index]
-10.      //Delete
-11.     await book.deleteOne({_id: id})
-12.     return res.status(201).json({ success: true, msg: 'Deleted', Deleted_Book})
-13. })
+export async function deleteb (req, res){
+    if (await book.findById(Object.values(req.params))) {
+        book.deleteOne({_id: Object.values(req.params)}, function(err){
+            if(err){
+                return res.send()
+            }
+            else{
+                return res.send('sucess')
+            }
+        })
+    }
+    return res.send()
+}
 ```
-> _1. Define parameter searched like id  
-> _2. Assign a constant to parameter  
-> _3. Store the information of MongoDB into a constant  
-> _5. Define into a constant the index of the book searched by id  
-> _6. Check if the index is lower than 0
-> _7. 6.True: returns status 400 with a fail message, end the function  
-> _9. 6.False: Store the book to delete
-> _11. Starts function delete one book by id  
-> _12. Returns status 201 with the deleted book, end the function  
+First search if there is a book with the searched ID if not send blank page, if yes run the function deleteOne by the ID parameter, check if there is a error if there is send blank page if not sucesss.
 ### Delete all
 **DELETE http://localhost:5000/v1/books**
 #### Code
-##### Delete
 ```
-1. app.delete('/v1/books/', async (req, res) => {
-2.     await book.remove({})
-3.     return res.status(201).json({ success: true, msg: 'All books was delete' })
-4. })
-```
-> _2. Starts function remove all database  
-> _3. Returns status 201 with sucess message, end the function  
-## Database
-### Path of database
-**mongodb://localhost/booksdb**
+export async function deleteallb (req, res) {
+    book.deleteMany({}, function(err){
+        if(err){
+            return res.send()
+        }
+        else{
+            return res.send('sucess')
+        }
+    })
+}
+Directly use function deleteMany to delete all, in case of error send blank page if not sucess.
+## Send data
+All the functions are exported to a file, where is define the port and all router with the method (get, post, put).
+### Path of file
+./src/books/book.router.js
 #### Code
-##### Generate & export
+´´´
+router.get('/', BookController.homeb)
+router.get('/v1/books', BookController.getb)
+router.get('/v1/books/:id', BookController.filterb)
+
+router.post('/v1/books', BookController.addb)
+
+router.put('/v1/books/:id', BookController.updateb)
+
+router.delete('/v1/books', BookController.deleteallb)
+router.delete('/v1/books/:id', BookController.deleteb)
+
+router.listen(5000)
+´´´
+## Database
+### Path of database & schema
+**mongodb://localhost/booksdb**
+./src/books/book.model.js
+#### Code
 ```
-1.  const bookSchema = new mongoose.Schema({      
-2.      _id: Number,
-3.      title: String,
-4.      author: String,
-5.      cover: String,
-6.      price: Number,
-7.      desc: String,
-8.  })
-9.
-10. const book = mongoose.model('Book', bookSchema)
-11. 
-12. export default book
+const rstring = {type: String, required: true }
+const rnumber = {type: Number, required: true}
+
+const bookSchema = new mongoose.Schema({      
+    _id: rnumber,
+    title: rstring,
+    author: rstring,
+    cover: rstring,
+    price: rnumber,
+    desc: rstring,
+})
+
+const book = mongoose.model('Book', bookSchema)
+
+export default book
 ```
-> _1. Make a new schema with mongoose and store in a constant  
-> _2. Define parameters of the schema and types  
-> _10. Make a model for the schema and store in a constant  
-> _12. Export the previous constant  
+First of all we create a new schema where all the data is required and are defined by string or number, after I create the model and export to be used in the rest of project.
 # Dependencies & requirements
 - Dependencies
   - Node.js v.16.14.2
@@ -332,6 +194,7 @@ The objective of this project is make a REST-API where can modify a database of 
   - https://www.youtube.com/watch?v=Oe421EPjeBE (Useful video to learn basic concepts, especially the github)
     - https://github.com/john-smilga/node-express-course (Great to test and see calmly the code)
   - https://www.youtube.com/watch?v=o3ka5fYysBM (Not so useful than others (for me) but at least learns things)
+  - https://github.com/fatmatto/express-toolkit (Example of project with express-toolkit)
 - Searched
   - https://stackoverflow.com/questions (A big repository of problems resolves for others that sometimes are similar to me)
   - https://www.youtube.com/watch?v=DZBGEVgL2eE (Basics of mongoose, principally I consulted the first part of the video)
@@ -344,3 +207,4 @@ The objective of this project is make a REST-API where can modify a database of 
   - https://medium.com/swlh/how-to-install-and-use-mongoose-with-node-js-for-mongodb-4cbe973ee3f4 (Basic tutorial to learn use mongoose)
   - https://www.educative.io/ (Tutorials of a great amount of questions in programming)
   - https://www.w3schools.com/ (Ever is good remember the fundamentals of javascript)
+  - https://learntutorials.net/it/node-js/topic/10785/route-controller-struttura-del-servizio-per-expressjs (How to strcture a express.js project)

@@ -137,14 +137,14 @@ export async function deleteallb (req, res) {
         }
     })
 }
-´´´
+```
 Directly use function deleteMany to delete all, in case of error send blank page if not sucess.
 ## Send data
 All the functions are exported to a file, where is define the port and all router with the method (get, post, put).
 ### Path of file
 ./src/books/book.router.js
 #### Code
-´´´
+```
 router.get('/', BookController.homeb)
 router.get('/v1/books', BookController.getb)
 router.get('/v1/books/:id', BookController.filterb)
@@ -157,7 +157,7 @@ router.delete('/v1/books', BookController.deleteallb)
 router.delete('/v1/books/:id', BookController.deleteb)
 
 router.listen(5000)
-´´´
+```
 ## Database
 ### Path of database & schema
 **mongodb://localhost/booksdb**

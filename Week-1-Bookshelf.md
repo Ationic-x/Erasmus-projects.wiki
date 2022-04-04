@@ -5,7 +5,7 @@
   * [Add book](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)
   * [Update book](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)
   * [Delete book & all books](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)
-  * [Send data]
+  * [Send data]()
   * [Database](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#database)
 * [Dependencies & requirements](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#dependencies--requirements)
 * [Webgraphy](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#dependencies--requirements)
@@ -137,6 +137,7 @@ export async function deleteallb (req, res) {
         }
     })
 }
+´´´
 Directly use function deleteMany to delete all, in case of error send blank page if not sucess.
 ## Send data
 All the functions are exported to a file, where is define the port and all router with the method (get, post, put).

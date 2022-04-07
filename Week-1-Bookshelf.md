@@ -13,10 +13,10 @@
 The objective of this project is make a REST-API where can modify a database of books: add, delete, modify, filter...
 For this task I am going to use Node.js like environment, with the node package manager I going to install first of all express to manage our API, specially for the router and port to listen the request and send responses, after that I put all the data in database and for the management in node.js I going to use mongoose, with that I can easily call, filter, create, update my database where is the books.
 # How Works
-1. Starts Node.js and Mongo.db
-2. Open a terminal and go to folder directory CD /path/of/the/folder
-3. Runs node index.js
-4. Starts postman and use methods
+1. Starts **Node.js** and **Mongo.db**
+2. Open a terminal and go to folder directory **CD /path/of/the/folder**
+3. Runs **node index.js**
+4. Starts **postman** and use methods
 5. Methods
    * [Get all books **GET http://localhost:5000/v1/books**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-all-books)
    * [Filter books by title**GET http://localhost:5000/v1/books?title=[something]](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-books-filtered-by-any-parameter)

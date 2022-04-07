@@ -19,7 +19,7 @@ For this task I am going to use Node.js like environment, with the node package 
 4. Starts **postman** and use methods
 5. Methods
    * [Get all books **GET http://localhost:5000/v1/books**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-all-books)
-   * [Filter books by title**GET http://localhost:5000/v1/books?title=[something]](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-books-filtered-by-any-parameter)
+   * [Filter books by title**GET http://localhost:5000/v1/books?title=[something]**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-books-filtered-by-any-parameter)
    * [Filter books by ID **GET http://localhost:5000/v1/books/[id]**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#obtain-books-by-id)
    * [Add a book **POST http://localhost:5000/v1/books**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)
    * [Update a book **PUT http://localhost:5000/v1/books/[id]**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)

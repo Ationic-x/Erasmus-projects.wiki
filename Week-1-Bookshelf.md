@@ -25,7 +25,7 @@ For this task I am going to use Node.js like environment, with the node package 
    * [Update a book **PUT http://localhost:5000/v1/books/[id]**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#add-a-book)
    * [Delete a book **DELETE http://localhost:5000/v1/books/[id]**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#delete-a-book)
    * [Delete all books **DELETE http://localhost:5000/v1/books**](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#delete-all)
-6. Extra: if you want testing without make a data base you have a example data base **ExampleDB.js** with 5 books and her values, only need to import it to [mongoDB]().
+6. Extra: if you want testing without make a data base you have a example data base **ExampleDB.js** with 5 books and her values, only need to import it to [mongoDB](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf#database).
 ## Obtain books & filter
 **GET http://localhost:5000/v1/books**
 **GET http://localhost:5000/v1/books?title=[something]**

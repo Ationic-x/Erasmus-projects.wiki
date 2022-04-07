@@ -5,12 +5,16 @@ This projects are made specifically to learn and have a point to interact with m
 
 Languages and utilites that I'm using actually
 
-* Node.js
-* Express.js
-* MongoDB
-* Mongoose
+> * Node.js`
+> * Express.js`
+> * MongoDB`
+> * Mongoose`
+
+> * uuid
+> * Docker
 
 ###### All the data are going to be updated until 21 of june
 
 ## Index of contents
 * [Week 1 Bookshelf](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-1-Bookshelf)
+* [Week-2-Express-toolkit+docker]()

@@ -596,31 +596,54 @@ Second the Fmint basically call the function mint inside the contract but to dif
 # Dependencies & requirements
 - Dependencies
   - Node.js v.16.14.2
-    - Express v.4.17.3
-    - Mongoose v.6.2.9
+    - Express v.4.18.0
+    - Mongoose v.6.3.1
     - uuid v.8.3.2
-- Reqirements  
+    - nodemailer v.6.7.5
+    - dotenv v.16.0.0
+    - express-toolkit v.0.8.1
+    - multer v.1.4.4
+    - nft.storage v.6.2.0
+    - hardhat v.2.9.3
+    - @nomiclabs/hardhat-ethers v.2.0.5
+    - @openzeppelin/contracts v.4.6.0
+- Requirements  
   - Mongodb (at localhost)
   - Postman or similar (e.g Insomnia)
   - Node.js
-  - Docker
+  - Ngrok (free, the latest in 6/05/22)
+  - Form with webhook
 # Webgraphy
 - Provided
-  - https://github.com/fatmatto/express-toolkit (Express-toolkit github)
-      - https://www.npmjs.com/package/express-toolkit (Also the website mentioned in the github)
+  - https://docs.nftport.xyz/ (Reference and similar approach to my project)
+  - https://nftschool.dev/tutorial/mint-nftstorage-polygon/#minting-your-nft (Mint NFT in NFT.Storage using polygon network)
+  - https://cryptozombies.io/es/ (Solidity learning)
+  - https://blog.logrocket.com/creating-contract-factory-clone-solidity-smart-contracts/ (Factory pattern example)
+  - https://research.csiro.au/blockchainpatterns/general-patterns/contract-structural-patterns/factory-contract/ (Factory contract information)
+  - https://blog.logrocket.com/creating-contract-factory-clone-solidity-smart-contracts/#:~:text=The%20factory%20pattern,-The%20factory%20design&text=In%20Solidity%2C%20a%20factory%20is,factory%20technique%20comes%20in%20handy. (Factory pattern information)
+  - https://betterprogramming.pub/learn-solidity-the-factory-pattern-75d11c3e7d29 (Factory pattern information)
+  - https://nft.storage/docs/ (NFT.Storage docs the service that I used in my project, the basic to learn)
+  - https://docs.pinata.cloud/ (Pinata docs another service similar to NFT.Port)
+  - https://www.youtube.com/watch?v=AaCgydeMu64 (Tutorial how to mint 10,000 NFTs, I'm going to say for developers her github and video is not very useful almost for me)
+  - https://metamask.zendesk.com/hc/en-us/articles/360015489531-Getting-started-with-MetaMask (Metamask basics)
+  - https://hardhat.org/tutorial/ (Hardhat how works)
 - Searched
-  - https://docs.docker.com/ (Documentation of docker)
+  - https://ethereum.stackexchange.com/ (Specific stackexchange for ethereum, similar to stackoverflow to search problems similars to me)
+  - https://docs.soliditylang.org/ (Docs solidity)
+  - https://www.tutorialspoint.com/solidity/ (Tutorials about solidity)
+  - https://www.geeksforgeeks.org/solidity-arrays/ (More tutorials about solidity)
+  - https://soliditydeveloper.com/ (Another tutorial from solidity)
+  - https://medium.com/coinmonks/my-pattern-for-async-transactions-of-smart-contracts-written-in-ethereums-solidity-8b44008fe708 (Factory pattern Example)
+  - https://netfreeman.com/2022/02/202202032047092521.html (Solidity variables function)
+  - https://remix-ide.readthedocs.io/en/latest/index.html (Remix ide Docs to make easier the tests)
   - https://stackoverflow.com/questions (A big repository of problems resolves for others that sometimes are similar to me)
-  - https://www.mongodb.com/community/forums/ (MongoDB forum for more questions and solutions)
-  - https://www.bezkoder.com/docker-compose-nodejs-mongodb/ (Example for reference)
-  - https://hevodata.com/learn/docker-nodejs-mongodb/ (Example for reference)
-  - https://www.bmc.com/blogs/mongodb-docker-container/ (Example for reference)
-  - https://flaviocopes.com/mongodb/#:~:text=log%20and%20the%20database%20is,and%20write%20to%20the%20database. (Example for reference)
-  - https://medium.com/swlh/how-to-create-your-first-mern-mongodb-express-js-react-js-and-node-js-stack-7e8b20463e66 (Example with MERN almost equal)
-  - https://www.youtube.com/watch?v=BeFT1hcpUPo (Video tutorial)
-  - https://www.youtube.com/watch?v=uklyCSKQ1Po (Video tutorial)
-  - https://www.youtube.com/watch?v=edPrPcgjTgw (Video tutorial)
-  - https://www.youtube.com/watch?v=lzRY5Z59Bso (Video tutorial)
-  - https://www.youtube.com/watch?v=tR3C6Dj9sO4 (Video tutorial)
-  - https://www.youtube.com/watch?v=0B2raYYH2fE (Video tutorial)
-  - https://github.com/sidpalas/devops-directive (Github examples)
+  - https://mirror.xyz/0xD08624Cdbd8646a74C24565deb103001215d0Bf6/npj_4kUOO3CchPotenyNDylULS9Oeb3XQm2GNShJbFc (Tutorial mint with pinata and hashlips)
+     - https://github.com/0xYao/nft-contracts/blob/main/contracts/NFTLowerGas.sol (Hashlips mint contract edited in the tutorial)
+     - https://github.com/HashLips/hashlips_nft_contract/blob/main/contract/SimpleNftLowerGas.sol (Hashlips mint contract)
+  - https://nodejs.org/api/fs.html (Remember things about file system)
+  - https://jasonwatmore.com/post/2018/09/24/nodejs-basic-authentication-tutorial-with-example-api (Auth System)
+  - https://auth0.com/blog/create-a-simple-and-secure-node-express-app/ (Another auth system)
+  - https://www.postman.com/litecure-backend/workspace/backend-s-public-workspace/documentation/3308521-860c2be7-729c-450d-8c9a-500d68277652 (Postman document about system)
+  - https://nodemailer.com/about/ (Nodemailer documentation)
+  - https://www.youtube.com/watch?v=aJ10nbRoD8Q (Video basic auth)
+  - https://www.youtube.com/watch?v=S1uExj7mMgM (Video basic ngrok webhook)

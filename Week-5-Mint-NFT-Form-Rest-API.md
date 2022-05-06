@@ -77,8 +77,8 @@ module.exports = {
   },
 }
 ```
-This is the basic configuration of a network with hardhat, Is important used ethers and dotenv to call the private key parameter.
-I configurated the file in a way that uses the PolygonMumbai networks, you don't need touch nothing of this file (if you want default work)
+This is the basic configuration of a network with hardhat, is important used ethers and dotenv to call the private key parameter.
+I configurated the file in a way that uses the Polygon Mumbai network, you don't need touch nothing of this file (if you want default work)
 ### Deploy
 ```
 async function deployContract() {

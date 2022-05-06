@@ -552,14 +552,13 @@ contract ContractNFT is ERC721URIStorage, Ownable {
 
     constructor(string memory _name, string memory _symbol) ERC721(_name, _symbol) {}
 
-    function mint(address _recipient, string memory _tokenURI, uint256 _maxSupply) public onlyOwner returns (uint256)
+    function mint(address _recipient, string memory _tokenURI, uint256 _maxSupply) public onlyOwner
     {
         supply.increment();
         uint256 newItemId = supply.current();
         require(newItemId <= _maxSupply);
         _mint(_recipient, newItemId);
         _setTokenURI(newItemId, _tokenURI);
-        return newItemId;
     }
 }
 ```
@@ -577,10 +576,9 @@ import "hardhat/console.sol";
 contract FactoryNFT{
     ContractNFT[] private _nft;
 
-    function Collection(string memory name, string memory symbol) public returns(uint256){
+    function Collection(string memory name, string memory symbol) public {
         ContractNFT nft = new ContractNFT(name, symbol);
         _nft.push(nft);
-        return _nft.length;
     }
 
     //Call contract inside the array with the index, an call function mint externally

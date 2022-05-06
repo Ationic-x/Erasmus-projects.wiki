@@ -1,22 +1,22 @@
 # Index
-* [Objective]()
-* [How works]()
-   * [Set .env variables]()
-   * [Deploy contract]()
-   * [Express-toolkit]()
-       * [Model]()
-       * [Router]()
-       * [Controller]()
-            * [Web]()
-            * [Form & Mail]()
-            * [Store]()
-            * [Collection]()
-            * [Mint]()
-   * [Solidity]()
-       * [Mint contract]()
-       * [Factory pattern]()
-* [Dependencies & requirements]()
-* [Webgraphy]()
+* [Objective](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#objective)
+* [How works](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#how-works)
+   * [Set .env variables](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#set-env-variables)
+   * [Deploy contract](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#deploy-contract)
+   * [Express-toolkit](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#express-toolkit)
+       * [Model](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#model)
+       * [Router](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#router)
+       * [Controller](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#controller)
+            * [Web](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#show-web)
+            * [Form & Mail](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#after-submit-form)
+            * [Store](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#store-file-nftstorage--ipfs)
+            * [Collection](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#create-collection)
+            * [Mint](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#mint-nft)
+   * [Solidity](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#solidity)
+       * [Mint contract](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#mint-contract)
+       * [Factory pattern](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#factory-pattern)
+* [Dependencies & requirements](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#dependencies--requirements)
+* [Webgraphy](https://github.com/Ationic-x/Erasmus-projects/wiki/Week-5-Mint-NFT-Form-Rest-API#webgraphy)
 # Objective
 The objective of this project is bind a big part of the knowledge that I get this last week in one project.
 The project consist in make a Tally form (you can uses another form) that sends to my API the data about the form, that works like a contract where you choose between different payments methods with different services (amount of NFTs that the client is allow to mint) and he must puts her email to get mailed with a API-Key; in that moment all her personal data are stored in a database and can be used in postman for Store files and metadata files on IPFS and NFT.Storage, create a collection of NFTs and Mint NFTs, using her API-Key to authenticate.
@@ -533,9 +533,6 @@ module.exports.Fmint = Fmint
 ```
 The same at collection, get the contract, and call inside the deployed contract the function Fmint (explained below) that uses index, wallet, supply and metadata.
 Return the transaction hash and url.
-
-***
-
 ## Solidity
 Also because I'm working with NFT world is necessary some tecnologies like hardhat or truffle, and solidity because that we have two other elements called contracts, in solidity is very similar to .js but have her own rules and differences because that I'm going to explain besides the contracts
 ### Mint Contract
@@ -596,9 +593,6 @@ The factory pattern is a contract that have inside contracts using another contr
 Inside we have two functions.
 First create a collection receiving a name and symbol, when you make a collection create a new ContractNFT (mint contract), and is stored inside a array.
 Second the Fmint basically call the function mint inside the contract but to differentiate one from other contracts is necessary use the index to call diferent contracts, this function receive index, adress wallet, max supply and tokeURI and sent to the other function the last 3 values necessaries to mint.
-
-***
-
 # Dependencies & requirements
 - Dependencies
   - Node.js v.16.14.2

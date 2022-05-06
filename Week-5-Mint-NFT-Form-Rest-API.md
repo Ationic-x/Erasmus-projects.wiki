@@ -100,7 +100,7 @@ deployContract()
     });
 ```
 Basic deployment of contract, get the contract, deploy although get the transaction to send the correct address.
-The part of below run the script and check for errors, if any exit and send because it fails.
+The part of below run the function and check for errors, if any exit and send because it fails.
 ## Express-toolkit
 Express-toolkit is a package that make easier the deploy of a Rest-API using the technologies mongoose and express, I used him specially to make easier, faster and clean the code, but the API don't use some of her functionalities.
 ### App

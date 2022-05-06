@@ -17,7 +17,6 @@ Languages and utilites that I'm using actually
 > * NFT.Storage
 > * Multer
 > * DotEnv
-> * Ngrok
 > * Nodemail
 > * Uuid
 > * Docker

@@ -77,7 +77,7 @@ module.exports = {
   },
 }
 ```
-This is the basic configuration of a network with hardhat, is important used ethers and dotenv to call the private key parameter.
+This is the basic configuration of a network with hardhat, is important used ethers and dotenv to call the private key parameter.  
 I configurated the file in a way that uses the Polygon Mumbai network, you don't need touch nothing of this file (if you want default work)
 ### Deploy
 ```
@@ -99,8 +99,8 @@ deployContract()
       process.exit(1);
     });
 ```
-Basic deployment of contract, get the contract, deploy although get the transaction to send the correct address.
-The part of below run the function and check for errors, if any exit and send because it fails.
+Basic deployment of contract, get the contract, deploy although get the transaction to send the correct address.  
+The part of below run the function and check for errors, if any exit and send because it fails.  
 ## Express-toolkit
 Express-toolkit is a package that make easier the deploy of a Rest-API using the technologies mongoose and express, I used him specially to make easier, faster and clean the code, but the API don't use some of her functionalities.
 ### App
@@ -126,7 +126,7 @@ mongoose.connect('mongodb://localhost:27017/ApioNFT',function(err){
     }
 })
 ```
-The script nexus that we call with node to run all the api.
+The script nexus that we call with node to run all the api.  
 Here I defined the path where is deploy my API (localhost:x/nfts), where is located my mongodb (mongodb://localhost:27017/ApioNFT) and the port (5000), furthemore the urlencoded and json for postman (to make readeable some kind of data sent), this is a classic configuration.
 
 ***
@@ -165,7 +165,7 @@ const NFTModel = mongoose.model('NFT', NFTSchema, 'NFTs')
 module.exports = { NFTModel, NFTSchema }
 ```
 Basic model of mongodb although I uses uuidv4. 
-Firstly we have to variables rstring and rnumber (required string or number), inside the model we have the nex parameter uuid that works like API-key, formID another uuid generate by tally form (uses specially to search the fully event on tally if there is something bad), the user email to contact with him in the future, amount of NFT's that can mint (depend of the service), index used to know inside the array of contracts which is her contract.
+Firstly we have to variables rstring and rnumber (required string or number), inside the model we have the nex parameter uuid that works like API-key, formID another uuid generate by tally form (uses specially to search the fully event on tally if there is something bad), the user email to contact with him in the future, amount of NFT's that can mint (depend of the service), index used to know inside the array of contracts which is her contract.  
 After that exports the model with her name (NFT and NFTs) and schema.
 
 ***
@@ -211,14 +211,14 @@ NFTRouter.post('/v0/mint', NFTController.PMint)
 
 module.exports = NFTRouter
 ```
-Routers that call middleware and functions in other scripts files, there is compose in two parts the first for express-toolkit the second is the classic of express for personal uses.
-First part I buildrouter using NFTController (from the controller), and we remove from the route all default endpoints we only want localhost:5000/nfts that return a website not for store or search thing in mongodb.
-The second part I created differents methods that call differents scripts of the API.
-First, **get localhost:5000/nfts** : Return the website.
-Second, **post localhost:5000/nfts/form** : Send data of the filled form and return a mail with API-key, this method is never used directly with postman, is used principally in tally form as webhook (for this is necessary ngrok to export your localhost API in a usable public api).
-Third, **post localhost:5000/nfts/v0/file** : Send the file to NFT.Storage and IPFS return the urls, for this part is necessary multer to publish files in form-data also with multer I put that the client is only allowed to send 1 file per post.
-Fourth, **post localhost:5000/nfts/v0/metadata** : Send the metadata to  NFT.Storage and IPFS return the urls (the same as before but without multer).
-Fith, **post localhost:5000/nfts/v0/collection** : Send the name and symbol and is created a collection in the polygon network, return the transaction.
+Routers that call middleware and functions in other scripts files, there is compose in two parts the first for express-toolkit the second is the classic of express for personal uses.  
+First part I buildrouter using NFTController (from the controller), and we remove from the route all default endpoints we only want localhost:5000/nfts that return a website not for store or search thing in mongodb.  
+The second part I created differents methods that call differents scripts of the API.  
+First, **get localhost:5000/nfts** : Return the website.  
+Second, **post localhost:5000/nfts/form** : Send data of the filled form and return a mail with API-key, this method is never used directly with postman, is used principally in tally form as webhook (for this is necessary ngrok to export your localhost API in a usable public api).  
+Third, **post localhost:5000/nfts/v0/file** : Send the file to NFT.Storage and IPFS return the urls, for this part is necessary multer to publish files in form-data also with multer I put that the client is only allowed to send 1 file per post.  
+Fourth, **post localhost:5000/nfts/v0/metadata** : Send the metadata to  NFT.Storage and IPFS return the urls (the same as before but without multer).  
+Fith, **post localhost:5000/nfts/v0/collection** : Send the name and symbol and is created a collection in the polygon network, return the transaction.  
 Sixth, **post localhost:5000/nfts/v0/mint** : Send the wallet and IPFS metadata and the NFT is minted in the polygon network, return the transaction.
 
 ***
@@ -270,9 +270,9 @@ async function ApiAuth(req, res){
 
 module.exports = {NFTController, Web, PFile, PMetada, PCollection, PMint, Mail}
 ```
-Controller return the controller and all the process inside the method called in the router, we have again split in two parts one the default method for express-toolkit and the second the custom part for the path made before.
-Firstly the controller have a name (NFT), id (uuid) and the model created in the mongodb model.
-Secondly the functions of the endpoints with a auth configuation.
+Controller return the controller and all the process inside the method called in the router, we have again split in two parts one the default method for express-toolkit and the second the custom part for the path made before.  
+Firstly the controller have a name (NFT), id (uuid) and the model created in the mongodb model.  
+Secondly the functions of the endpoints with a auth configuation.  
 The auth method check if you have the header APIO_KEY (if not return error message), then check if the API-Key sent exist (if not return erro message). 
 
 ***
@@ -329,9 +329,9 @@ async function Mail(req,res){
   return await res.sendStatus(200)
 }
 ```
-The form only have two parameters to return, amount of NFTs that can mint and her email, also we get another that the client don't fill the formID (to identify her form in tally).
-I store this three values in const, the only "trouble" is that the amount is returned with the ID of the radio button or checkbox, so I stored the ID in array of two arrays (the first part of the code), the first array the ID and the second the number with the same index to make the conversion.
-After that, we stored that const values in mongodb, then we search inside mongodb using her formID (that's unique) to get her uuid (API-key) at the same time we create data and uuid is generated inside the data, later call the function to send a Mail to the correspondent email and we sent her uuid.
+The form only have two parameters to return, amount of NFTs that can mint and her email, also we get another that the client don't fill the formID (to identify her form in tally).  
+I store this three values in const, the only "trouble" is that the amount is returned with the ID of the radio button or checkbox, so I stored the ID in array of two arrays (the first part of the code), the first array the ID and the second the number with the same index to make the conversion.  
+After that, we stored that const values in mongodb, then we search inside mongodb using her formID (that's unique) to get her uuid (API-key) at the same time we create data and uuid is generated inside the data, later call the function to send a Mail to the correspondent email and we sent her uuid.  
 The nex is check methods, console logs to confirm actions and status 200 to end the queue of tally form and ngrok.
 #### Mail script
 ```
@@ -360,8 +360,8 @@ async function Send(email, uuid){
 
 module.exports.Send = Send
 ```
-This is a basic script to send a basic too email, for this task I'm used nodemailer (easy and fast).
-I used a Gmail service, in user I used a email that I made for this kind of things (you must overwrite and use your own) and the pasword inside .env.
+This is a basic script to send a basic too email, for this task I'm used nodemailer (easy and fast).  
+I used a Gmail service, in user I used a email that I made for this kind of things (you must overwrite and use your own) and the pasword inside .env.  
 In the part to send email, the function recieve the receiver email and the API-key, from _me_ to _receiver_ subject _whatever_ text _the API-key_.
 
 ***
@@ -390,7 +390,7 @@ async function PFile(req,res){
 }
 ```
 Firstly call auth function (exaplained before).
-Then I created 3 const, first one to store the name of the file, the second to store a custom path using the API-Key of the user and third the buffer to create the image inside the API.
+Then I created 3 const, first one to store the name of the file, the second to store a custom path using the API-Key of the user and third the buffer to create the image inside the API.  
 Then I created a directory and the file (this is temporary at the end is going to be deleted), after that call function Store giving the path of the file and the name, this return the CID of the image on IPFS so the API response with the CID, IPFS URL, Name, image and delete the file and folder.
 ### Store metadata NFT.Storage + IPFS
 ```
@@ -415,9 +415,9 @@ async function PMetada(req,res){
   return await fs.rm(`./temporary/metadata/${req.headers.apio_key}`, {recursive: true}, function (err) {if (err) throw err}, console.log("Done"))
 }
 ```
-Firstly call auth function (exaplained before).
-Stored the values of the body in a const (b), check that exist name, image and description if not return error message, also if you have a attribute value it must have trait_type and value if not return again error message.
-After passing the checks similar to the store file, I stored in two const the name of the metadata file and the custom path name using the client API-Key, then is created the temporary directory and folder and is sent to the function Store the path and name of the metadata file.
+Firstly call auth function (exaplained before).  
+Stored the values of the body in a const (b), check that exist name, image and description if not return error message, also if you have a attribute value it must have trait_type and value if not return again error message.  
+After passing the checks similar to the store file, I stored in two const the name of the metadata file and the custom path name using the client API-Key, then is created the temporary directory and folder and is sent to the function Store the path and name of the metadata file.  
 At the end returns her CID and response to the client with the CID, IPFS URL and URL, and delete file and folder.
 #### Store script
 ```
@@ -445,8 +445,8 @@ async function Store(n, n2){
 
 module.exports.Store = Store
 ```
-This is a basic function to store files in NFT.Store (you cand found in the docs of NFT.Storage), but with a bit changes firstly get the pathname and search if the first folder where is stored if is img or not (the other is metadata), this changes the file format for img/png or application/json.
-After that I access to my NFTStorage account using my NFT_STORAGE_API_KEY, then I call inside my account that I want to sore things, inside a put the file giving the path of the file, the name that the client want to uses (n2) and the format of file.
+This is a basic function to store files in NFT.Store (you cand found in the docs of NFT.Storage), but with a bit changes firstly get the pathname and search if the first folder where is stored if is img or not (the other is metadata), this changes the file format for img/png or application/json.  
+After that I access to my NFTStorage account using my NFT_STORAGE_API_KEY, then I call inside my account that I want to sore things, inside a put the file giving the path of the file, the name that the client want to uses (n2) and the format of file.  
 Finally return the CID.
 
 ***
@@ -467,10 +467,10 @@ async function PCollection(req,res){
   return await res.send(Created)
 }
 ```
-Firstly call auth function (exaplained before).
-Secondly check if the user already have inside mongodb a index (by default the users don't have)
-Thirdly store parameters of body and check if has sent name and symbol for the collection if not return error message.
-Then call function to create collection sending the name and symbol.
+Firstly call auth function (exaplained before).  
+Secondly check if the user already have inside mongodb a index (by default the users don't have).  
+Thirdly store parameters of body and check if has sent name and symbol for the collection if not return error message.  
+Then call function to create collection sending the name and symbol.  
 At the end update the mongodb database and give to the client a index to mint NFTs, and return responding the client with the transaction of the 
 collection.
 #### Collection script
@@ -490,7 +490,7 @@ async function Collection(name, symbol) {
 
 module.exports.Collection = Collection
 ```
-Basic function to call a function inside contrat, fist get the contract then call inside the deployed contract the function called collection (explained below) that uses name and symbol, then return the transaction of the contract.
+Basic function to call a function inside contrat, fist get the contract then call inside the deployed contract the function called collection (explained below) that uses name and symbol, then return the transaction of the contract.  
 Return the transaction hash and url.
 
 ***
@@ -511,7 +511,7 @@ async function PMint(req,res){
 }
 ```
 Firstly call auth function (exaplained before).
-Stored in a const the parameters of the body, then check if has sent the wallet address and metadata ipfs.
+Stored in a const the parameters of the body, then check if has sent the wallet address and metadata ipfs.  
 After the check is stored the mongodb data of the client in a const for be used in the function Fmint(Factory mint) sending from mongo the client index and the amount that can mint, and from the postman the wallet where mint the NFT and the metada of the NFT to be minted.
 #### FMint script
 ```
@@ -531,7 +531,7 @@ async function Fmint(index, wallet, supply, metadata) {
 
 module.exports.Fmint = Fmint
 ```
-The same at collection, get the contract, and call inside the deployed contract the function Fmint (explained below) that uses index, wallet, supply and metadata.
+The same at collection, get the contract, and call inside the deployed contract the function Fmint (explained below) that uses index, wallet, supply and metadata.  
 Return the transaction hash and url.
 ## Solidity
 Also because I'm working with NFT world is necessary some tecnologies like hardhat or truffle, and solidity because that we have two other elements called contracts, in solidity is very similar to .js but have her own rules and differences because that I'm going to explain besides the contracts
@@ -562,9 +562,9 @@ contract ContractNFT is ERC721URIStorage, Ownable {
     }
 }
 ```
-Here I'm using a basic mint contract, firstly we have the libraries ERC721 and ERC721Storage (necessary for NFT and the second to storage, calling the second you're also calling the first), Counters (necessary to count the supply) and Ownable (the contract must be used only for the owner).
-First we have the constructor that receive a name and symbol to be used in ERC721 and give to the NFT and name and symbol.
-Then the mint function that receive the wallet address of who receive the toke, the IPFS token, and the max amount that can mint, then returns the ID.
+Here I'm using a basic mint contract, firstly we have the libraries ERC721 and ERC721Storage (necessary for NFT and the second to storage, calling the second you're also calling the first), Counters (necessary to count the supply) and Ownable (the contract must be used only for the owner).  
+First we have the constructor that receive a name and symbol to be used in ERC721 and give to the NFT and name and symbol.  
+Then the mint function that receive the wallet address of who receive the toke, the IPFS token, and the max amount that can mint, then returns the ID.  
 Inside of this function every time is used increment by one the supply and is stored in a variable called newItemID, if this value is higher than the max supply you cant mint, then is set the token with a ID (equal to supply current) and the URI (the metadata file).
 ### Factory Pattern
 ```
@@ -587,9 +587,9 @@ contract FactoryNFT{
     }
 }
 ```
-The factory pattern is a contract that have inside contracts using another contract like template (in this case mint contract), this allow to only deploy one contract and have only one contract address, also you spend less gas.
-Inside we have two functions.
-First create a collection receiving a name and symbol, when you make a collection create a new ContractNFT (mint contract), and is stored inside a array.
+The factory pattern is a contract that have inside contracts using another contract like template (in this case mint contract), this allow to only deploy one contract and have only one contract address, also you spend less gas.  
+Inside we have two functions.  
+First create a collection receiving a name and symbol, when you make a collection create a new ContractNFT (mint contract), and is stored inside a array.  
 Second the Fmint basically call the function mint inside the contract but to differentiate one from other contracts is necessary use the index to call diferent contracts, this function receive index, adress wallet, max supply and tokeURI and sent to the other function the last 3 values necessaries to mint.
 # Dependencies & requirements
 - Dependencies

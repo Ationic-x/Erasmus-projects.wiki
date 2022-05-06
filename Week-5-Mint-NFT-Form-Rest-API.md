@@ -4,10 +4,14 @@
    * [Set .env variables]()
    * [Deploy contract]()
    * [Express-toolkit]()
-       * [Controller]()
-       * [Router]()
        * [Model]()
-   * [Nodemailer]()
+       * [Router]()
+       * [Controller]()
+            * [Web]()
+            * [Form & Mail]()
+            * [Store]()
+            * [Collection]()
+            * [Mint]()
    * [Solidity]()
        * [Mint contract]()
        * [Factory pattern]()
@@ -17,11 +21,12 @@
 The objective of this project is bind a big part of the knowledge that I get this last week in one project.
 The project consist in make a Tally form (you can uses another form) that sends to my API the data about the form, that works like a contract where you choose between different payments methods with different services (amount of NFTs that the client is allow to mint) and he must puts her email to get mailed with a API-Key; in that moment all her personal data are stored in a database and can be used in postman for Store files and metadata files on IPFS and NFT.Storage, create a collection of NFTs and Mint NFTs, using her API-Key to authenticate.
 # How Works
-1. Start **Node.js**, **Mongo.db** and **ngrok** the last with **http** (with **ngrok http (port used (in my API 5000 default))**)
+1. Start **Node.js**, **Mongo.db** and **ngrok** the last with **ngrok http (port used (in my API 5000 default))**
 1. Go to your website form, choose webhook option and add the given url by ngrok + **/nfts/port**
 1. Go to the file **.env**, fill the parameters with the corresponding (at this moment you don't have contract address).
 1. Let's deploy the contract using hardhat **npx hardhat run scripts/deploy-contract.js --network PolygonMumbai** (I'm using Mumbai tesnet so you should change it or get mumbai tokens in some faucets)
 1. Copy the returned addres of the contract and end with **.env**.
+1. Before nothing go to the path **/scripts/mail.js** and change the email for one of your own.
 1. Let's run your API, write **node app.js** at this point you don't need touch more terminals, only if you want see status and console logs.
 1. You can acces to the basic website with information in **localhost:5000/nfts** (you also can use the url given by ngrok)
 1. Go to your form and submit like a client the form (important, the form model that I'm using have 6 options and the amount to mint and email (with her IDs) this should change for you form model)
@@ -74,8 +79,364 @@ module.exports = {
 ```
 This is the basic configuration of a network with hardhat, Is important used ethers and dotenv to call the private key parameter.
 I configurated the file in a way that uses the PolygonMumbai networks, you don't need touch nothing of this file (if you want default work)
-### Deploy Script
-........
+### Deploy
+```
+//Deploy contract with change to solve problems of Mumbai network
+async function deployContract() {
+    const ExampleNFT = await ethers.getContractFactory("FactoryNFT")
+    const exampleNFT = await ExampleNFT.deploy()
+    await exampleNFT.deployed()
+    // This solves the bug in Mumbai network where the contract address is not the real one
+    const txHash = exampleNFT.deployTransaction.hash
+    const txReceipt = await ethers.provider.waitForTransaction(txHash)
+    
+    const contractAddress = txReceipt.contractAddress
+    console.log("Contract deployed to address:", contractAddress)
+}
+
+deployContract()
+    .then(() => process.exit(0))
+    .catch((error) => {
+      console.error(error);
+      process.exit(1);
+    });
+```
+Basic deployment of contract, get the contract, deploy although get the transaction to send the correct address.
+The part of below run the script and check for errors, if any exit and send because it fails.
+## Express-toolkit
+Express-toolkit is a package that make easier the deploy of a Rest-API using the technologies mongoose and express, I used him specially to make easier, faster and clean the code, but the API don't use some of her functionalities.
+### App
+```
+const express = require('express')
+const mongoose = require('mongoose')
+const bodyParser = require('body-parser');
+const app = express()
+
+app.use(bodyParser.urlencoded({ extended: false}))
+app.use(bodyParser.json())
+
+app.use('/nfts', require('./src/NFT/NFT.router'))
+
+mongoose.connect('mongodb://localhost:27017/ApioNFT',function(err){
+    if(err){
+        console.error('Can not connect:', err)
+    }
+    else{
+        app.listen(5000, () => {
+            console.log('Connected')
+        })
+    }
+})
+```
+The script nexus that we call with node to run all the api.
+Here I defined the path where is deploy my API (localhost:x/nfts), where is located my mongodb (mongodb://localhost:27017/ApioNFT) and the port (5000), furthemore the urlencoded and json for postman (to make readeable some kind of data sent), this is a classic configuration.
+### Model
+```
+'use strict'
+const mongoose = require('mongoose')
+const { stringify } = require('uuid')
+const { v4: uuidv4 } = require('uuid')
+
+const { Schema } = mongoose
+
+const rstring = {type: String, required: true }
+const rnumber = {type: Number, required: true}
+
+const NFTSchema = new Schema({
+  uuid: {
+    type: String,
+    unique: true,
+    required: true,
+    default: uuidv4
+  },
+  formID: {
+    type: String,
+    unique: true,
+    required: true
+  },
+  email: rstring,
+  amount: rnumber,
+  index: Number
+})
+
+const NFTModel = mongoose.model('NFT', NFTSchema, 'NFTs')
+
+module.exports = { NFTModel, NFTSchema }
+```
+Basic model of mongodb although we use uuidv4. 
+Firstly we have to variables rstring and rnumber (required string or number), inside the model we have the nex parameter uuid that works like API-key, formID another uuid generate by tally form (uses specially to search the fully event on tally if there is something bad), the user email to contact with him in the future, amount of NFT's that can mint (depend of the service), index used to know inside the array of contracts which is her contract.
+After that exports the model with her name (NFT and NFTs) and schema.
+### Router
+```
+'use strict'
+const { buildRouter } = require('express-toolkit')
+const multer = require('multer')
+
+const NFTController = require('./NFT.controller.js')
+const upload = multer()
+
+//Express toolkit custom endpoints
+const NFTRouter = buildRouter({
+  controller: NFTController.NFTController,
+    endpoints: {
+        find: false,
+        findById: false,
+        create: false,
+        updateById: false,
+        updateByQuery: false,
+        deleteById: false,
+        deleteByQuery: false,
+        count: false,
+        patchById: false,
+        replaceById: false
+    }
+})
+
+//Personal endpoints
+//Website-Docs
+NFTRouter.get('/', NFTController.Web)
+
+//Webhook
+NFTRouter.post('/form', NFTController.Mail)
+
+//Necessary for form-data
+const cpUpload = upload.fields([{ name: 'file', maxCount: 1}])
+//Endpoints relationed IPFS and mint NFT
+NFTRouter.post('/v0/file', cpUpload, NFTController.PFile)
+
+NFTRouter.post('/v0/metadata', NFTController.PMetada)
+
+NFTRouter.post('/v0/collection', NFTController.PCollection)
+
+NFTRouter.post('/v0/mint', NFTController.PMint)
+
+module.exports = NFTRouter
+```
+Routers that call middleware and functions in other scripts files, there is compose in two parts the first for express-toolkit the second is the classic of express for personal uses.
+First part I buildrouter using NFTController (from the controller), and we remove from the route all default endpoints we only want localhost:5000/nfts that return a website not for store or search thing in mongodb.
+The second part I created differents methods that call differents scripts of the API.
+First, **get localhost:5000/nfts** : Return the website.
+Second, **post localhost:5000/nfts/form** : Send data of the filled form and return a mail with API-key, this method is never used directly with postman, is used principally in tally form as webhook (for this is necessary ngrok to export your localhost API in a usable public api).
+Third, **post localhost:5000/nfts/v0/file** : Send the file to NFT.Storage and IPFS return the urls, for this part is necessary multer to publish files in form-data also with multer I put that the client is only allowed to send 1 file per post.
+Fourth, **post localhost:5000/nfts/v0/metadata** : Send the metadata to  NFT.Storage and IPFS return the urls (the same as before but without multer).
+Fith, **post localhost:5000/nfts/v0/collection** : Send the name and symbol and is created a collection in the polygon network, return the transaction.
+Sixth, **post localhost:5000/nfts/v0/mint** : Send the wallet and IPFS metadata and the NFT is minted in the polygon network, return the transaction.
+### Controller
+```
+'use strict'
+const { Controller } = require('express-toolkit')
+const fs = require('fs')
+const path = require('path')
+
+const { NFTModel } = require('./NFT.model.js')
+
+//Imported external scripts (not relationed with Express-toolkit)
+const Storage = require('../../scripts/store.js')
+const CreateCollection = require('../../scripts/collection.js')
+const Mint = require('../../scripts/mint.js')
+const Mailto = require('../../scripts/mail.js')
+
+//Array of options ID and her amount value
+const ID = [['15cac03d-b471-4dd7-a7d3-9672f2b1be84', 
+'74e24940-ebbe-47e1-9222-5d37a65bfc96', 
+'4ed2e475-7d70-4852-83cd-5832037bbb16',
+'9c515b70-d881-44d6-8141-164e5195df53',
+'14399505-633d-4386-9591-acc0c5f62830',
+'f4a82b6a-742a-44e2-b226-e55963139c85'],
+[10, 100, 888, 1000, 5000, 10000]]
+
+//Create controller Express-toolkit
+const NFTController = new Controller({
+  name: 'NFT',
+  id: 'uuid',
+  model: NFTModel
+})
+
+//Function endpoint send file
+//First create file getting data of the publish image
+//Call script store in nft.storage
+//Return ipfs data
+async function PFile(req,res){
+  if (await ApiAuth(req, res)) return
+  const bname = await req.files['file'][0].originalname
+  const Pname = await req.headers.apio_key + '/' + bname
+  const buffer = await req.files['file'][0].buffer.toString('base64')
+  await fs.mkdir(`./temporary/img/${req.headers.apio_key}`, {recursive: true}, function (err) {if (err) throw (err)})
+  await fs.writeFile(`./temporary/img/${Pname}`, buffer, 'base64', function (err) {if (err) throw err})
+  console.log('Created file')
+  const CID = await Storage.Store(`img/${Pname}`, bname)
+  .catch((error) => {
+      console.error(error)
+      process.exit(1)
+  })
+  res.send(`| CID: ${CID} |
+  | IPFS URL: ipfs://${CID}/${bname} |
+  | URL: https://ipfs.io/ipfs/${CID}/${bname} |
+  | Name: ${bname} |
+  | Image: <img src="data:image/pngbase64,${buffer}" /> |`)
+  return await fs.rm(`./temporary/img/${req.headers.apio_key}`, {recursive: true}, function (err) {if (err) throw err}, console.log("Done"))
+}
+
+//Function endpoint send metada
+//First create file getting data of the publish metada
+//Call script store in nft.storage
+//Return ipfs data
+async function PMetada(req,res){
+  if (await ApiAuth(req, res)) return
+  const b = await req.body
+  if (!b.name || !b.image || !b.description) return res.send('Requiered parameters not sent')
+  const bname = await b.name + '.json'
+  const Pname = await req.headers.apio_key + '/' + bname
+  if (b.attributes && (!b.attributes.trait_type || !b.attributes.value)) return res.send ('Requiered parameters not sent')
+  await fs.mkdir(`./temporary/metadata/${req.headers.apio_key}`, {recursive: true}, function (err) {if (err) throw (err)})
+  await fs.writeFile(`./temporary/metadata/${Pname}`, JSON.stringify(b, null, 4), function (err) {if (err) throw err})
+  console.log('Created file')
+  const CID = await Storage.Store(`metadata/${Pname}`, bname)
+  .catch((error) => {
+      console.error(error)
+      process.exit(1)
+  })
+  res.send(`| CID: ${CID} |
+  | IPFS URL: ipfs://${CID}/${bname} |
+  | URL: https://ipfs.io/ipfs/${CID}/${bname} |`)
+  return await fs.rm(`./temporary/metadata/${req.headers.apio_key}`, {recursive: true}, function (err) {if (err) throw err}, console.log("Done"))
+}
+
+//Function endpoint make a collection
+//Check parameters required and call script binded with solidity factory
+async function PCollection(req,res){
+  if (await ApiAuth(req, res)) return
+  if ((await NFTModel.find({'uuid': req.headers.apio_key}))[0].index !== undefined) return res.send('Already have an collection')
+  const b = await req.body
+  if (!b.name || !b.symbol) return res.send('Requiered parameters not sent')
+  const Created = await CreateCollection.Collection(b.name, b.symbol)
+  .catch((error) => {
+      console.error(error)
+      process.exit(1)
+  })
+  await NFTModel.updateOne({uuid: req.headers.apio_key}, { index: ((await NFTModel.find()).length - 1)})
+  return await res.send(Created)
+}
+
+//Function endpoint mint NFT
+//Check parameters required and call script binded with solidity factory
+async function PMint(req,res){
+  if (await ApiAuth(req, res)) return
+  const Data = await NFTModel.find({'uuid': req.headers.apio_key})
+  const b = await req.body
+  if (!b.wallet || !b.metadata) return res.send('Requiered parameters not sent')
+  const Minted = await Mint.Fmint(0, b.wallet, Data.amount, b.metadata)
+  .catch((error) => {
+      console.error(error)
+      process.exit(1)
+  })
+  return await res.send(Minted)
+}
+
+//Basic key auth
+//Requiered header APIO_KEY and a real API-key == uuid
+async function ApiAuth(req, res){
+  if (!req.headers.apio_key) {
+    return res.send('Missing authorization header')
+  }
+  const auth = await NFTModel.find({'uuid': req.headers.apio_key})
+  if(!auth[0]) return res.send('Not authorized')
+}
+
+module.exports = {NFTController, Web, PFile, PMetada, PCollection, PMint, Mail}
+```
+Controller return the controller and all the process inside the method called in the router, we have again split in two parts one the default method for express-toolkit and the second the custom part for the path made before.
+Firstly the controller have a name (NFT), id (uuid) and the model created in the mongodb model.
+Secondly the functions of the endpoints.
+####Show web
+```
+//Function endpoint show web
+async function Web(req,res){
+  return res.sendFile(path.join(__dirname, '../../web/index.html'))
+}
+```
+When is called return the website (index.html) stored in the API, this websites is like a very basic Docs.
+###After submit form
+```
+//Array of options ID and her amount value
+const ID = [['15cac03d-b471-4dd7-a7d3-9672f2b1be84', 
+'74e24940-ebbe-47e1-9222-5d37a65bfc96', 
+'4ed2e475-7d70-4852-83cd-5832037bbb16',
+'9c515b70-d881-44d6-8141-164e5195df53',
+'14399505-633d-4386-9591-acc0c5f62830',
+'f4a82b6a-742a-44e2-b226-e55963139c85'],
+[10, 100, 888, 1000, 5000, 10000]]
+...   ...   ...   ...   ...   ...   ...
+...   ...   ...   ...   ...   ...   ...
+...   ...   ...   ...   ...   ...   ...
+...   ...   ...   ...   ...   ...   ...
+...   ...   ...   ...   ...   ...   ...
+...   ...   ...   ...   ...   ...   ...
+...   ...   ...   ...   ...   ...   ...
+//Function endpoint get data of the form
+//After send a mail
+async function Mail(req,res){
+  const formID = await req.body.eventId
+  const service = await req.body.data.fields[0].value
+  const email = await req.body.data.fields[1].value
+  const amount = await ID[1][ID[0].indexOf(service)]
+  await NFTModel.create({
+    formID: formID,
+    email: email,
+    amount: amount,
+  })
+  .catch((error) => {
+    console.error(error)
+    process.exit(1)
+  })
+  console.log('Stored in database')
+  const applicant = await NFTModel.find({'formID': formID})
+  await Mailto.Send(email, applicant[0].uuid)
+  .catch((error) => {
+    console.error(error)
+    process.exit(1)
+  })
+  console.log('Mailed')
+  console.log(`Done ${applicant}`)
+  return await res.sendStatus(200)
+}
+```
+The form only have two parameters to return, amount of NFTs that can mint and her email, also we get another that the client don't fill the formID (to identify her form in tally).
+I store this three values in const, the only "trouble" is that the amount is returned with the ID of the radio button or checkbox, so I stored the ID in array of two arrays (the first part of the code), the first array the ID and the second the number with the same index to make the conversion.
+After that, we stored that const values in mongodb, then we search inside mongodb using her formID (that's unique) to get her uuid (API-key) at the same time we create data and uuid is generated inside the data, later call the function to send a Mail to the correspondent email and we sent her uuid.
+The nex is check methods, console logs to confirm actions and status 200 to end the queue of tally form and ngrok.
+####Mail script
+```
+require('dotenv').config()
+const { EMAIL_PASS } = process.env
+
+const nodemailer = require('nodemailer')
+
+const transporter = nodemailer.createTransport({
+    service: 'Gmail',
+    auth: {
+      user: 'ationicxeno@gmail.com',
+      pass: EMAIL_PASS,
+    }
+  })
+
+
+async function Send(email, uuid){
+    await transporter.sendMail({
+    from: 'ationicxeno@gmail.com',
+    to: email,
+    subject: 'Confirmation mail',
+    text: `Your API Key: ${uuid}`
+  })
+}
+
+module.exports.Send = Send
+```
+This is a basic script to send a basic too email, for this task I'm used nodemailer (easy and fast).
+I used a Gmail service, in user I used a email that I made for this kind of things (you must overwrite and use your own) and the pasword inside .env.
+In the part to send email, the function recieve the receiver email and the API-key, from _me_ to _receiver_ subject _whatever_ text _the API-key_.
+###After submit form
+
 # Dependencies & requirements
 - Dependencies
   - Node.js v.16.14.2

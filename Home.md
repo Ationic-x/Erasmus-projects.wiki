@@ -5,12 +5,21 @@ This projects are made specifically to learn and have a point to interact with m
 
 Languages and utilites that I'm using actually
 
-> * Node.js`
-> * Express.js`
-> * MongoDB`
-> * Mongoose`
-
-> * uuid
+> * Node.js
+> * Express.js
+> * Express-toolkit
+> * MongoDB
+> * Mongoose
+> * Solidity
+> * Nomiclabs
+> * OpenZeppelin
+> * Hardhat
+> * NFT.Storage
+> * Multer
+> * DotEnv
+> * Ngrok
+> * Nodemail
+> * Uuid
 > * Docker
 
 ###### All the data are going to be updated until 21 of june

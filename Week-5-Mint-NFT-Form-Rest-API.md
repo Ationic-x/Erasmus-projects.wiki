@@ -164,7 +164,7 @@ const NFTModel = mongoose.model('NFT', NFTSchema, 'NFTs')
 
 module.exports = { NFTModel, NFTSchema }
 ```
-Basic model of mongodb although we use uuidv4. 
+Basic model of mongodb although I uses uuidv4. 
 Firstly we have to variables rstring and rnumber (required string or number), inside the model we have the nex parameter uuid that works like API-key, formID another uuid generate by tally form (uses specially to search the fully event on tally if there is something bad), the user email to contact with him in the future, amount of NFT's that can mint (depend of the service), index used to know inside the array of contracts which is her contract.
 After that exports the model with her name (NFT and NFTs) and schema.
 

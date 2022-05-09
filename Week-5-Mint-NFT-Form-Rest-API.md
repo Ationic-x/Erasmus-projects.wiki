@@ -21,6 +21,7 @@
 The objective of this project is bind a big part of the knowledge that I get this last week in one project.
 The project consist in make a Tally form (you can uses another form) that sends to my API the data about the form, that works like a contract where you choose between different payments methods with different services (amount of NFTs that the client is allow to mint) and he must puts her email to get mailed with a API-Key; in that moment all her personal data are stored in a database and can be used in postman for Store files and metadata files on IPFS and NFT.Storage, create a collection of NFTs and Mint NFTs, using her API-Key to authenticate.
 # How Works
+1. Important before all you should make 2 folders inside another one (this happens because github don't allow publish empty folders), the first folder is called **Temporary** and inside **img** and **metadata**.
 1. Start **Node.js**, **Mongo.db** and **ngrok** the last with **ngrok http (port used (in my API 5000 default))**
 1. Go to your website form, choose webhook option and add the given url by ngrok + **/nfts/port**
 1. Go to the file **.env**, fill the parameters with the corresponding (at this moment you don't have contract address).

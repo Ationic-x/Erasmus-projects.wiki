@@ -113,6 +113,7 @@ const app = express()
 
 app.use(bodyParser.urlencoded({ extended: false}))
 app.use(bodyParser.json())
+app.use(express.static(__dirname+'/web'));
 
 app.use('/nfts', require('./src/NFT/NFT.router'))
 
@@ -128,7 +129,7 @@ mongoose.connect('mongodb://localhost:27017/ApioNFT',function(err){
 })
 ```
 The script nexus that we call with node to run all the api.  
-Here I defined the path where is deploy my API (localhost:x/nfts), where is located my mongodb (mongodb://localhost:27017/ApioNFT) and the port (5000), furthemore the urlencoded and json for postman (to make readeable some kind of data sent), this is a classic configuration.
+Here I defined the path where is deploy my API (localhost:x/nfts), where is located my mongodb (mongodb://localhost:27017/ApioNFT) and the port (5000), furthemore the urlencoded and json for postman (to make readeable some kind of data sent) and the path of the image file for the endpoint '/' (the website or docs), this is a classic configuration.
 
 ***
 
@@ -464,7 +465,7 @@ async function PCollection(req,res){
       console.error(error)
       process.exit(1)
   })
-  await NFTModel.updateOne({uuid: req.headers.apio_key}, { index: ((await NFTModel.find()).length - 1)})
+  await NFTModel.updateOne({uuid: req.headers.apio_key}, { index: ((await NFTModel.find({index: { $gte: 0}})).length)})
   return await res.send(Created)
 }
 ```
